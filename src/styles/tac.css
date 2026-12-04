@@ -1,0 +1,66 @@
+/* Module 2A: three-address code table and listing. Reuses the token-table look. */
+:root {
+  --tac-temp: #0369a1;
+  --tac-label: #b45309;
+  --tac-jump: #7c3aed;
+  --tac-ref: #059669;
+  --info-soft: #f0f9ff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --tac-temp: #7dd3fc;
+    --tac-label: #fcd34d;
+    --tac-jump: #c4b5fd;
+    --tac-ref: #34d399;
+    --info-soft: rgba(56, 189, 248, .1);
+  }
+}
+
+.tac-view { display: flex; flex-direction: column; gap: 14px; }
+.tac-table-wrap { max-height: 460px; }
+.tac-table { min-width: 460px; }
+.tac-table td { font-family: var(--font-mono); font-size: 13px; }
+.tac-table .num { font-family: var(--font-sans); }
+.tac-empty { color: var(--text-muted); opacity: .55; }
+.tac-op { display: inline-block; padding: 2px 9px; border-radius: 6px; font: 650 12.5px var(--font-mono); background: var(--surface-2); border: 1px solid var(--border); }
+.tac-operand { font: 600 13px var(--font-mono); }
+.tac-temp { color: var(--tac-temp); }
+.tac-label { color: var(--tac-label); font-weight: 800; }
+.tac-ref { color: var(--tac-ref); font-weight: 700; background: color-mix(in srgb, var(--tac-ref) 12%, transparent); padding: 1px 5px; border-radius: 4px; }
+
+/* Indirect Triples grid layout */
+.indirect-grid { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(360px, 2fr); gap: 16px; align-items: start; }
+.indirect-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.pointer-table-wrap { max-height: 460px; }
+.pointer-table { min-width: 0; width: 100%; }
+
+@media (max-width: 860px) {
+  .indirect-grid { grid-template-columns: 1fr; }
+}
+
+/* Control-flow rows stand out so loops and branches are easy to follow. */
+.tac-row--label td { background: color-mix(in srgb, var(--tac-label) 10%, transparent); }
+.tac-row--label .tac-op { color: var(--tac-label); border-color: var(--tac-label); }
+.tac-row--jump .tac-op, .tac-row--cond_jump .tac-op { color: var(--tac-jump); border-color: var(--tac-jump); }
+.tac-row--func_begin td, .tac-row--func_end td { background: var(--primary-soft); }
+
+.tac-heading { margin: 4px 0 -4px; font-size: 12px; font-weight: 650; letter-spacing: .03em; text-transform: uppercase; color: var(--text-muted); }
+.tac-listing {
+  padding: 10px 0; overflow: auto; max-height: 360px; border-radius: 10px;
+  background: var(--editor-bg); color: var(--editor-text); font: 13px/1.6 var(--font-mono);
+}
+.tac-line { display: flex; gap: 14px; padding: 0 14px; white-space: pre; }
+.tac-line__no { color: var(--gutter-text); user-select: none; }
+.tac-line__text { padding-left: 20px; }
+.tac-line--label .tac-line__text, .tac-line--func_begin .tac-line__text, .tac-line--func_end .tac-line__text { padding-left: 0; font-weight: 700; color: #fcd34d; }
+.tac-line--jump .tac-line__text, .tac-line--cond_jump .tac-line__text { color: #c4b5fd; }
+
+.notice--info { background: var(--info-soft); color: var(--info); border: 1px solid var(--info); }
+.tac-errors { flex-direction: column; align-items: flex-start; justify-content: flex-start; }
+.tac-errors ul { margin: 0; padding-left: 20px; }
+.tac-errors__loc { font-weight: 700; }
+
+@media (max-width: 520px) {
+  .tac-table { min-width: 0; }
+  .tac-table td { font-size: 12px; }
+}

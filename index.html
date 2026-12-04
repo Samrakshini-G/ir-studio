@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IR Studio · Compiler IR Analyzer</title>
+  <meta name="description" content="IR Studio: learn how compilers turn source code into quadruples, triples and indirect triples.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M10 11l-4 5 4 5M22 11l4 5-4 5M18 9l-4 14' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="src/styles/tokens.css">
+  <link rel="stylesheet" href="src/styles/base.css">
+  <link rel="stylesheet" href="src/styles/layout.css">
+  <link rel="stylesheet" href="src/styles/components.css">
+  <link rel="stylesheet" href="src/styles/lexer.css">
+  <link rel="stylesheet" href="src/styles/ast.css">
+  <link rel="stylesheet" href="src/styles/tac.css">
+  <link rel="stylesheet" href="src/styles/ir-comparison.css">
+  <link rel="stylesheet" href="src/styles/module-3.css">
+  <link rel="stylesheet" href="src/styles/module-4.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="Project modules"></aside>
+    <div class="scrim" id="scrim" hidden></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open module menu" aria-controls="sidebar" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+        </button>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><span id="breadcrumb-module">Module 1</span><span aria-hidden="true">/</span><strong id="breadcrumb-title">Source Code Processing</strong></nav>
+        <span class="chip" id="topbar-chip">Stage 2C · Triples & Indirect Triples</span>
+      </header>
+
+      <main class="page" id="page">
+        <div class="page-intro">
+          <h1 id="page-heading">Source Code Processing</h1>
+          <p id="page-intro">Write or load a C-like program, then press Analyze to run lexical, syntax and semantic analysis, inspect tokens, and explore the interactive Abstract Syntax Tree (AST).</p>
+        </div>
+        <div class="workspace" id="workspace"></div>
+        <noscript><p>IR Studio needs JavaScript enabled.</p></noscript>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="src/js/main.js"></script>
+</body>
+</html>

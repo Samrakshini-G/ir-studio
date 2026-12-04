@@ -1,0 +1,116 @@
+/* Module 1B: token table, diagnostics, notices, badges. */
+:root {
+  --tok-keyword-fg: #7c3aed;    --tok-keyword-bg: #f3e8ff;
+  --tok-identifier-fg: #0369a1; --tok-identifier-bg: #e0f2fe;
+  --tok-literal-fg: #b45309;    --tok-literal-bg: #fef3c7;
+  --tok-operator-fg: #047857;   --tok-operator-bg: #d1fae5;
+  --tok-delimiter-fg: #475569;  --tok-delimiter-bg: #e2e8f0;
+  --danger-soft: #fef2f2;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --tok-keyword-fg: #c4b5fd;    --tok-keyword-bg: rgba(139, 92, 246, .2);
+    --tok-identifier-fg: #7dd3fc; --tok-identifier-bg: rgba(14, 165, 233, .18);
+    --tok-literal-fg: #fcd34d;    --tok-literal-bg: rgba(245, 158, 11, .18);
+    --tok-operator-fg: #6ee7b7;   --tok-operator-bg: rgba(16, 185, 129, .18);
+    --tok-delimiter-fg: #cbd5e1;  --tok-delimiter-bg: rgba(148, 163, 184, .18);
+    --danger-soft: rgba(248, 113, 113, .12);
+  }
+}
+.tok-keyword { --tok-fg: var(--tok-keyword-fg); --tok-bg: var(--tok-keyword-bg); }
+.tok-identifier { --tok-fg: var(--tok-identifier-fg); --tok-bg: var(--tok-identifier-bg); }
+.tok-literal { --tok-fg: var(--tok-literal-fg); --tok-bg: var(--tok-literal-bg); }
+.tok-operator { --tok-fg: var(--tok-operator-fg); --tok-bg: var(--tok-operator-bg); }
+.tok-delimiter { --tok-fg: var(--tok-delimiter-fg); --tok-bg: var(--tok-delimiter-bg); }
+
+.btn:disabled { opacity: .6; cursor: progress; transform: none; }
+.btn--small { padding: 5px 10px; font-size: 13px; }
+
+/* Tab badges */
+.tabs__badge {
+  display: inline-block; margin-left: 8px; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  background: var(--primary-soft); color: var(--primary); vertical-align: 1px;
+}
+.tabs__badge[hidden] { display: none; }
+.tabs__badge[data-tone="error"] { background: var(--danger); color: #fff; }
+.tabs__badge[data-tone="warning"] { background: var(--warning); color: #fff; }
+.tabs__badge[data-tone="ok"] { background: var(--tok-operator-bg); color: var(--tok-operator-fg); }
+
+/* Tokens tab */
+.token-view, .diag-view { display: flex; flex-direction: column; gap: 14px; }
+.token-summary { font-size: 14px; color: var(--text-muted); }
+.token-summary strong { color: var(--text); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px; }
+.legend__item {
+  display: inline-flex; align-items: center; gap: 8px; padding: 3px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; background: var(--tok-bg); color: var(--tok-fg);
+}
+.legend__count { font-variant-numeric: tabular-nums; opacity: .8; }
+
+.token-table-wrap { max-height: 440px; overflow: auto; border: 1px solid var(--border); border-radius: 10px; }
+.token-table { width: 100%; min-width: 400px; border-collapse: collapse; font-size: 13.5px; }
+.token-table th {
+  position: sticky; top: 0; z-index: 1; padding: 9px 10px; text-align: left; line-height: 1.25;
+  font-size: 12px; font-weight: 650; letter-spacing: .03em; text-transform: uppercase;
+  color: var(--text-muted); background: var(--surface-2); border-bottom: 1px solid var(--border);
+}
+.token-table td { padding: 7px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.token-table tbody tr:nth-child(even) { background: var(--surface-2); }
+.token-table tbody tr:last-child td { border-bottom: 0; }
+.token-table tbody tr:hover { background: var(--primary-soft); }
+.token-table .num { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-muted); }
+.token-table th.num { text-align: right; }
+.token-table th.num, .token-table td.num { width: 1%; }
+.tok-badge { display: inline-block; padding: 2px 9px; border-radius: 6px; font-size: 12px; font-weight: 600; background: var(--tok-bg); color: var(--tok-fg); }
+.lexeme { font: 600 13px var(--font-mono); color: var(--tok-fg); }
+.tok-keyword .lexeme { font-weight: 800; }
+.tok-literal .lexeme { font-style: italic; }
+.tok-delimiter .lexeme { font-weight: 500; }
+
+.empty--compact { min-height: 160px; }
+.empty__icon--ok { background: var(--tok-operator-bg); color: var(--tok-operator-fg); font-size: 22px; font-weight: 700; }
+
+/* Notices */
+.notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-radius: 10px; font-size: 14px; }
+.notice--error { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger); }
+
+/* Diagnostics tab */
+.diag-list { display: flex; flex-direction: column; gap: 12px; }
+.diag { padding: 12px 14px; border: 1px solid var(--border); border-left: 4px solid var(--danger); border-radius: 10px; background: var(--surface); display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.diag--warning { border-left-color: var(--warning); }
+.diag__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.diag__sev { padding: 1px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; background: var(--danger); color: #fff; }
+.diag__sev--warning { background: var(--warning); color: #fff; }
+.diag__type { font-weight: 650; font-size: 14px; }
+.diag__loc {
+  margin-left: auto; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--primary); font-size: 12px; font-weight: 600;
+}
+.diag__loc:hover { border-color: var(--primary); }
+.diag__message { font-size: 14px; overflow-wrap: anywhere; }
+.diag__excerpt {
+  margin: 0; padding: 10px 12px; overflow-x: auto; border-radius: 8px;
+  background: var(--editor-bg); color: var(--editor-text); font: 13px/1.5 var(--font-mono);
+}
+.diag__gutter { color: var(--gutter-text); user-select: none; }
+.diag__caret { color: #f87171; font-weight: 700; }
+.diag__caret--warning { color: #fbbf24; }
+
+@media (prefers-color-scheme: dark) {
+  .tabs__badge[data-tone="error"], .diag__sev { color: #1c0606; }
+}
+
+@media (max-width: 520px) {
+  .tabs__panel { padding: 14px 10px; }
+  .token-table { min-width: 0; font-size: 12.5px; }
+  .token-table th, .token-table td { padding: 6px 6px; white-space: normal; }
+  .token-table th { font-size: 10.5px; letter-spacing: 0; }
+  .token-table td:nth-child(3) { white-space: nowrap; }
+  .tok-badge { padding: 2px 6px; font-size: 11px; }
+  .lexeme { font-size: 12px; }
+}
+
+@media (max-width: 380px) {
+  .token-table th, .token-table td { padding: 6px 3px; }
+  .tok-badge { padding: 2px 5px; font-size: 10.5px; }
+}

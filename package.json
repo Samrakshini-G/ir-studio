@@ -1,0 +1,11 @@
+{
+  "name": "ir-studio",
+  "version": "0.8.0",
+  "description": "IR Studio: compiler IR analyzer with AIRSA v1.0 representation selection, validated conversion and experiments",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}

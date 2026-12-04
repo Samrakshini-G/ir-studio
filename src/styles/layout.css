@@ -1,0 +1,59 @@
+.app { display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); min-height: 100vh; }
+
+/* Sidebar */
+.sidebar {
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 24px; padding: 22px 16px;
+  background: var(--sidebar-bg); color: var(--sidebar-text);
+}
+
+/* Main column */
+.main { min-width: 0; display: flex; flex-direction: column; }
+.topbar {
+  display: flex; align-items: center; gap: 12px; padding: 14px 28px;
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 10;
+}
+.breadcrumb { display: flex; gap: 8px; align-items: center; color: var(--text-muted); font-size: 14px; min-width: 0; }
+.breadcrumb strong { color: var(--text); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.topbar .chip { margin-left: auto; }
+.menu-btn { display: none; }
+
+.page { padding: 26px 28px 48px; display: flex; flex-direction: column; gap: 22px; max-width: 1560px; width: 100%; }
+.page-intro h1 { font-size: 26px; line-height: 1.2; letter-spacing: -.02em; }
+.page-intro p { color: var(--text-muted); margin-top: 6px; max-width: 70ch; }
+
+.workspace {
+  display: grid; gap: 20px; align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "editor results" "status status";
+}
+.workspace > [data-area="editor"] { grid-area: editor; }
+.workspace > [data-area="results"] { grid-area: results; }
+.workspace > [data-area="status"] { grid-area: status; }
+.workspace > [data-area="ir-header"] { grid-column: 1 / -1; }
+.workspace > [data-area="ir-results"] { grid-column: 1 / -1; }
+
+.scrim { position: fixed; inset: 0; background: rgba(2, 6, 23, .55); z-index: 25; }
+
+@media (max-width: 1100px) {
+  .workspace { grid-template-columns: minmax(0, 1fr); grid-template-areas: "editor" "results" "status"; }
+}
+
+@media (max-width: 860px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .sidebar {
+    position: fixed; inset: 0 auto 0 0; width: min(86vw, var(--sidebar-w)); z-index: 30;
+    transform: translateX(-100%); visibility: hidden;
+    transition: transform .22s ease, visibility .22s;
+  }
+  .app.nav-open .sidebar { transform: none; visibility: visible; }
+  .menu-btn { display: inline-flex; }
+  .topbar { padding: 12px 16px; }
+  .page { padding: 20px 16px 40px; }
+  .page-intro h1 { font-size: 22px; }
+  .topbar .chip { display: none; }
+}
+
+/* Module 4 research view uses the full workspace width. */
+.workspace > [data-area="module-4-results"] { grid-column: 1 / -1; min-width: 0; }

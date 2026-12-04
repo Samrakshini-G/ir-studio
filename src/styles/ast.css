@@ -1,0 +1,360 @@
+/* Module 1C: Syntax Tree and AST Interactive Visualizer */
+
+.ast-view {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 480px;
+}
+
+.ast-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+
+.ast-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.ast-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-weight: 600;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.ast-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Two-column layout: Tree on left, Inspector on right */
+.ast-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 1fr);
+  gap: 16px;
+  min-height: 420px;
+}
+
+@media (max-width: 860px) {
+  .ast-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tree Container */
+.ast-tree-wrap {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 14px 12px;
+  max-height: 560px;
+  overflow: auto;
+}
+
+.ast-tree {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+}
+
+.ast-tree ul {
+  list-style: none;
+  margin: 0;
+  padding-left: 20px;
+  border-left: 1px dashed rgba(148, 163, 184, 0.35);
+  position: relative;
+}
+
+.ast-node-item {
+  margin: 3px 0;
+  position: relative;
+}
+
+.ast-node-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.12s, border-color 0.12s;
+  max-width: 100%;
+}
+
+.ast-node-row:hover {
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+
+.ast-node-row--selected {
+  background: var(--primary-soft) !important;
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+.ast-toggle-btn {
+  width: 18px;
+  height: 18px;
+  display: inline-grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  border-radius: 4px;
+}
+
+.ast-toggle-btn:hover {
+  background: rgba(148, 163, 184, 0.2);
+  color: var(--text);
+}
+
+.ast-leaf-bullet {
+  width: 18px;
+  height: 18px;
+  display: inline-grid;
+  place-items: center;
+  color: var(--border);
+  font-size: 12px;
+}
+
+.ast-field-label {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.ast-type-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* Color palettes per node type */
+.ast-type--Program { background: #ede9fe; color: #6d28d9; }
+.ast-type--Declaration { background: #dbeafe; color: #1d4ed8; }
+.ast-type--Assignment { background: #d1fae5; color: #047857; }
+.ast-type--BinaryExpression { background: #ccfbf1; color: #0f766e; }
+.ast-type--UnaryExpression { background: #fae8ff; color: #a21caf; }
+.ast-type--NumericLiteral { background: #fef3c7; color: #b45309; }
+.ast-type--Identifier { background: #e0f2fe; color: #0284c7; }
+.ast-type--IfElse { background: #e0e7ff; color: #4338ca; }
+.ast-type--While { background: #fce7f3; color: #be185d; }
+.ast-type--Block { background: #f1f5f9; color: #475569; }
+.ast-type--FunctionDeclaration { background: #fdf2f8; color: #9d174d; }
+.ast-type--ReturnStatement { background: #ffe4e6; color: #e11d48; }
+.ast-type--CallExpression { background: #e0f2fe; color: #0369a1; }
+.ast-type--ExpressionStatement { background: #f8fafc; color: #64748b; }
+
+@media (prefers-color-scheme: dark) {
+  .ast-type--Program { background: rgba(139, 92, 246, 0.25); color: #c4b5fd; }
+  .ast-type--Declaration { background: rgba(59, 130, 246, 0.25); color: #93c5fd; }
+  .ast-type--Assignment { background: rgba(16, 185, 129, 0.25); color: #6ee7b7; }
+  .ast-type--BinaryExpression { background: rgba(20, 184, 166, 0.25); color: #5eead4; }
+  .ast-type--UnaryExpression { background: rgba(217, 70, 239, 0.25); color: #f0abfc; }
+  .ast-type--NumericLiteral { background: rgba(245, 158, 11, 0.25); color: #fcd34d; }
+  .ast-type--Identifier { background: rgba(14, 165, 233, 0.25); color: #7dd3fc; }
+  .ast-type--IfElse { background: rgba(99, 102, 241, 0.25); color: #a5b4fc; }
+  .ast-type--While { background: rgba(236, 72, 153, 0.25); color: #f472b6; }
+  .ast-type--Block { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
+  .ast-type--FunctionDeclaration { background: rgba(244, 63, 94, 0.25); color: #fda4af; }
+  .ast-type--ReturnStatement { background: rgba(239, 68, 68, 0.25); color: #fca5a5; }
+  .ast-type--CallExpression { background: rgba(14, 165, 233, 0.25); color: #7dd3fc; }
+  .ast-type--ExpressionStatement { background: rgba(148, 163, 184, 0.15); color: #94a3b8; }
+}
+
+.ast-node-val {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ast-node-loc {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+/* Inspector Panel */
+.ast-inspector {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  max-height: 560px;
+}
+
+.ast-inspector__header {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ast-inspector__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.ast-inspector__body {
+  padding: 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 13px;
+}
+
+.ast-prop-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ast-prop-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.ast-prop-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.ast-prop-table td {
+  padding: 5px 6px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.ast-prop-table td:first-child {
+  font-weight: 600;
+  color: var(--text-muted);
+  width: 32%;
+  font-size: 12px;
+}
+
+.ast-prop-table td:last-child {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text);
+  word-break: break-all;
+}
+
+.ast-children-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ast-child-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+  font-size: 12px;
+}
+
+.ast-child-item:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+
+.ast-child-item .child-key {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.ast-child-item .child-desc {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.ast-json-preview {
+  margin: 0;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--editor-bg);
+  color: var(--editor-text);
+  font: 12px/1.4 var(--font-mono);
+  max-height: 220px;
+  overflow: auto;
+  white-space: pre;
+}
+
+.ast-raw-json-wrap {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--editor-bg);
+  padding: 16px;
+  max-height: 560px;
+  overflow: auto;
+}
+
+.ast-raw-json {
+  margin: 0;
+  font: 13px/1.5 var(--font-mono);
+  color: var(--editor-text);
+  white-space: pre;
+}
+
+.ast-empty-hint {
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13.5px;
+}

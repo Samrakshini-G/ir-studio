@@ -1,0 +1,49 @@
+/* Design tokens: colors, type, spacing. Light by default, dark via OS preference. */
+:root {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --text-muted: #64748b;
+
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-contrast: #ffffff;
+  --primary-soft: #eef2ff;
+
+  --success: #059669;
+  --warning: #b45309;
+  --danger: #dc2626;
+  --info: #0369a1;
+
+  --sidebar-bg: #0f172a;
+  --sidebar-text: #cbd5e1;
+  --sidebar-muted: #7c8aa5;
+  --sidebar-active: #1e293b;
+
+  --editor-bg: #0b1220;
+  --editor-text: #e2e8f0;
+  --gutter-bg: #0f172a;
+  --gutter-text: #5b6b86;
+
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 4px 16px rgba(15, 23, 42, .06);
+  --sidebar-w: 288px;
+  --line-h: 22px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1020; --surface: #111827; --surface-2: #0f172a; --border: #1f2937;
+    --text: #e5e7eb; --text-muted: #94a3b8;
+    --primary: #818cf8; --primary-hover: #a5b4fc; --primary-contrast: #0b1020; --primary-soft: #1e1b4b;
+    --success: #34d399; --warning: #fbbf24; --danger: #f87171; --info: #38bdf8;
+    --sidebar-bg: #070b16; --sidebar-active: #111827;
+    --editor-bg: #070b16; --gutter-bg: #0b1020;
+    --shadow: none;
+  }
+}

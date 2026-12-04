@@ -1,0 +1,101 @@
+
+/* Module 4 AIRSA: readable, responsive research explanation and results */
+.airsa-view { width: 100%; min-width: 0; display: grid; gap: 18px; }
+.airsa-intro, .airsa-decision, .airsa-glossary, .airsa-notes {
+  border: 1px solid var(--border); border-radius: 12px; background: var(--surface); padding: 18px;
+}
+.airsa-intro h2 { font-size: 19px; margin-bottom: 6px; }
+.airsa-intro p { color: var(--text-muted); max-width: 85ch; }
+.airsa-caution { margin-top: 12px; padding: 10px 12px; border-left: 3px solid var(--warning); background: var(--surface-2); border-radius: 6px; font-size: 13px; color: var(--text-muted); }
+.airsa-steps { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.airsa-step { min-width: 0; padding: 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); display: flex; flex-direction: column; gap: 4px; }
+.airsa-step b { color: var(--text); }
+.airsa-step span { color: var(--text-muted); font-size: 13px; }
+.airsa-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 14px; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.airsa-field { display: flex; flex-direction: column; gap: 6px; min-width: min(240px, 100%); flex: 1; font-size: 13px; font-weight: 650; }
+.airsa-field select { width: 100%; min-height: 42px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); }
+.airsa-controls .btn { min-height: 42px; white-space: normal; }
+.airsa-output { display: grid; gap: 14px; min-width: 0; }
+.airsa-empty { border: 1px dashed var(--border); border-radius: 12px; padding: 22px; text-align: center; background: var(--surface-2); }
+.airsa-empty p { color: var(--text-muted); margin-top: 4px; }
+.airsa-decision { border-left: 4px solid var(--primary); }
+.airsa-decision--switch { border-left-color: var(--success); }
+.airsa-eyebrow { display: block; color: var(--text-muted); font-size: 11px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; }
+.airsa-decision h3 { font-size: 21px; margin-bottom: 6px; }
+.airsa-decision p { color: var(--text-muted); }
+.airsa-decision .airsa-explain { margin-top: 8px; color: var(--text); font-weight: 600; }
+.airsa-section-heading h3, .airsa-glossary h3 { font-size: 16px; margin-bottom: 3px; }
+.airsa-section-heading p { color: var(--text-muted); font-size: 13px; }
+.airsa-table-wrap { width: 100%; min-width: 0; overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+.airsa-table { width: 100%; min-width: 850px; border-collapse: collapse; }
+.airsa-table th, .airsa-table td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; font-size: 13px; }
+.airsa-table thead th { background: var(--surface-2); color: var(--text-muted); font-weight: 700; }
+.airsa-table tbody tr:last-child th, .airsa-table tbody tr:last-child td { border-bottom: 0; }
+.airsa-table .airsa-selected-row { background: var(--primary-soft); }
+.airsa-pair-note { color: var(--text-muted); font-size: 12px; }
+.airsa-glossary-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-top: 10px; }
+.airsa-glossary-grid > div { padding: 12px; background: var(--surface-2); border-radius: 8px; min-width: 0; }
+.airsa-glossary-grid b { font-size: 13px; }
+.airsa-glossary-grid p { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+.airsa-notes summary { cursor: pointer; font-weight: 650; }
+.airsa-notes ul { list-style: disc; padding-left: 20px; margin-top: 10px; }
+.airsa-notes li { margin: 6px 0; color: var(--text-muted); font-size: 13px; }
+@media (max-width: 900px) {
+  .airsa-steps { grid-template-columns: 1fr; }
+  .airsa-glossary-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 560px) {
+  .airsa-glossary-grid { grid-template-columns: 1fr; }
+  .airsa-controls { align-items: stretch; }
+  .airsa-controls .btn { width: 100%; }
+}
+
+/* Module 4 (v1.0): 4A–4D tabbed research workspace */
+.a4-stack { display: grid; gap: 18px; min-width: 0; }
+.a4-section { display: grid; gap: 10px; min-width: 0; }
+.a4-section > h3 { font-size: 16px; }
+.a4-controls { display: grid; gap: 12px; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.a4-controls__row { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; }
+.a4-controls__actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.a4-custom { display: flex; flex-wrap: wrap; gap: 12px; }
+.a4-field { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 650; min-width: min(190px, 100%); flex: 1; }
+.a4-field small { font-weight: 400; color: var(--text-muted); font-size: 12px; }
+.a4-field select, .a4-field input[type="number"], .a4-field input[type="text"] {
+  width: 100%; min-height: 40px; padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text);
+}
+.a4-check { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 650; }
+.a4-adv summary, .a4-details summary { cursor: pointer; font-weight: 650; }
+.a4-details { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: var(--surface); }
+.a4-small { color: var(--text-muted); font-size: 12.5px; max-width: 95ch; }
+.a4-facts { display: flex; flex-wrap: wrap; gap: 8px; }
+.a4-facts span { padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); font-size: 13px; }
+.a4-facts b { color: var(--primary); }
+.a4-table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+.a4-table { width: 100%; border-collapse: collapse; }
+.a4-table caption { text-align: left; padding: 9px 12px; font-size: 12.5px; color: var(--text-muted); border-bottom: 1px solid var(--border); caption-side: top; }
+.a4-table th, .a4-table td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: top; }
+.a4-table thead th { background: var(--surface-2); color: var(--text-muted); font-weight: 700; white-space: nowrap; }
+.a4-table tbody tr:last-child th, .a4-table tbody tr:last-child td { border-bottom: 0; }
+.a4-table tbody th { font-weight: 650; white-space: nowrap; }
+.a4-table td code, .a4-ir-table code { font-family: var(--font-mono); font-size: 12.5px; }
+.a4-row--hl th, .a4-row--hl td { background: var(--primary-soft); }
+.a4-pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 650; white-space: nowrap; }
+.a4-pill--ok { background: rgba(5, 150, 105, .14); color: var(--success); }
+.a4-pill--bad { background: rgba(220, 38, 38, .13); color: var(--danger); }
+.a4-pill--skip { background: rgba(100, 116, 139, .16); color: var(--text-muted); }
+.a4-checks { list-style: none; display: grid; gap: 8px; }
+.a4-checks li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); }
+.a4-checks li > div { display: grid; gap: 2px; min-width: 0; }
+.a4-checks span { color: var(--text-muted); font-size: 13px; overflow-wrap: anywhere; }
+.a4-reasons { padding-left: 20px; display: grid; gap: 6px; }
+.a4-reasons li { font-size: 13.5px; }
+.a4-errors { padding-left: 20px; display: grid; gap: 6px; color: var(--danger); }
+.a4-apply { display: grid; gap: 14px; margin-top: 10px; }
+.a4-chart-host { overflow-x: auto; }
+.a4-chart { width: 100%; max-width: 860px; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+.a4-chart__title { font: 700 13px var(--font-sans); fill: var(--text); }
+.a4-chart__legend, .a4-chart__tick { font: 11.5px var(--font-sans); fill: var(--text-muted); }
+.a4-chart__grid { stroke: var(--border); stroke-width: 1; }
+.a4 .notice--success { border-color: var(--success); }
+.a4 .notice--error { border-color: var(--danger); }
+@media (max-width: 700px) { .a4-controls__row .a4-field { min-width: 100%; } }
